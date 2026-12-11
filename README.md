@@ -12,7 +12,7 @@ by at most $108). Job title was by far the most informative feature.
 
 [LinkedIn Job Postings (2023-2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings)
 by arshkon, licensed CC BY-SA 4.0. Download it from Kaggle (free account required), unzip it
-and copy `postings.csv` (about 500 MB) to `data/raw/postings.csv`. 
+and copy `postings.csv` (about 500 MB) to `data/raw/postings.csv`. A 3,000-posting sample is included in `Job_Market_Intelligence_CodeBench_Compact.zip`.
 
 ## Get the Code
 
@@ -129,6 +129,29 @@ database because existing tables with the same names will be replaced.
 
 ## Run on CodeBench
 
+### Option 1: Notebook With the Included Sample Data
+
+`Job_Market_Intelligence_CodeBench_Compact.zip` (in this repository) contains the notebook `Final_Project_Run.ipynb`, all Python and SQL files, and a 3,000-posting sample of the data. No Kaggle download is needed.
+
+1. Download `Job_Market_Intelligence_CodeBench_Compact.zip` from this repository.
+2. Upload the ZIP file to a test folder in CodeBench, outside the submission folder.
+3. Open a new Python notebook in that folder and run this cell to extract the project:
+
+```python
+from zipfile import ZipFile
+
+with ZipFile("Job_Market_Intelligence_CodeBench_Compact.zip") as archive:
+    archive.extractall(".")
+```
+
+4. Open `Job_Market_Intelligence_CodeBench_Compact/Final_Project_Run.ipynb` and select **Run All**.
+5. The notebook installs the packages, starts PostgreSQL, loads the sample data, runs the SQL queries, trains the models and displays the MAE, RMSE and R² results and charts.
+6. Results are saved in `Job-Market-Intelligence/reports/`: charts in `reports/figures/`, tables in `reports/tables.md` and CSV files in `reports/`.
+
+Running the notebook replaces the files in `reports/` with results from the sample data. The results from the complete dataset are in this repository.
+
+### Option 2: Terminal With the Full Dataset
+
 1. Open CodeBench from the course page and click **Jupyter** or **Code** to open JupyterHub.
 2. Open a terminal: in the file browser, click **New**, then **Terminal**.
 3. Download the project:
@@ -139,11 +162,7 @@ cd Job-Market-Intelligence/Job-Market-Intelligence
 mkdir -p data/raw
 ```
 
-4. Upload `postings.csv` into `Job-Market-Intelligence/Job-Market-Intelligence/data/raw/`. In the file browser, open that folder and click **Upload**. If the file is too large to upload, upload a zip of it and unzip it in the terminal:
-
-```bash
-unzip postings.zip -d data/raw
-```
+4. Upload `postings.csv` into `Job-Market-Intelligence/Job-Market-Intelligence/data/raw/`. In the file browser, open that folder and click **Upload**. To use the sample instead, upload `data/postings_sample.csv` from the ZIP and name it `postings.csv`.
 
 5. Install the Python packages:
 
@@ -151,7 +170,7 @@ unzip postings.zip -d data/raw
 pip install --user -r requirements.txt
 ```
 
-6. Install and start PostgreSQL in your own account (skip this step if CodeBench provides a database):
+6. Install and start PostgreSQL:
 
 ```bash
 conda install -y -c conda-forge postgresql=16
@@ -160,7 +179,7 @@ pg_ctl -D ~/jobdb -l ~/jobdb.log start
 createdb job_market
 ```
 
-7. Tell the code where the database is:
+7. Create the `.env` file:
 
 ```bash
 echo 'DATABASE_URL=postgresql://localhost:5432/job_market' > .env
@@ -173,15 +192,7 @@ python run_all.py --quick
 python run_all.py
 ```
 
-The first command checks the setup with one split. The second is the full run.
-
-9. Open the results from the file browser: charts are in `reports/figures/`, tables are in `reports/tables.md`, and the CSV files are in `reports/`.
-
-If CodeBench stops your session, restart the database before running again:
-
-```bash
-pg_ctl -D ~/jobdb -l ~/jobdb.log start
-```
+9. Open the results from the file browser. Charts are in `reports/figures/`, tables are in `reports/tables.md`, and the CSV files are in `reports/`.
 
 ## Database Schema
 

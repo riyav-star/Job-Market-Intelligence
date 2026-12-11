@@ -129,8 +129,6 @@ database because existing tables with the same names will be replaced.
 
 ## Run on CodeBench
 
-CodeBench is a JupyterHub, so everything runs from its terminal.
-
 1. Open CodeBench from the course page and click **Jupyter** or **Code** to open JupyterHub.
 2. Open a terminal: in the file browser, click **New**, then **Terminal**.
 3. Download the project:

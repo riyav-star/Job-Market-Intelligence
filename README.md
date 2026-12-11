@@ -15,48 +15,109 @@ by arshkon, licensed CC BY-SA 4.0. Download it from Kaggle (free account require
 and copy `postings.csv` (about 500 MB) to `data/raw/postings.csv`. The data is not stored in
 this repository.
 
+## Get the Code
+
+```bash
+git clone https://github.com/riyav-star/Job-Market-Intelligence.git
+cd Job-Market-Intelligence/Job-Market-Intelligence
+mkdir -p data/raw
+```
+
+Then place `postings.csv` in `data/raw/`.
+
 ## Setup (macOS)
 
-Requires Python 3.9 or newer and PostgreSQL.
+Requires Python 3.9 or newer and PostgreSQL 16.
+
+1. Install PostgreSQL and required dependencies
 
 ```bash
 brew install postgresql@16 libomp
 brew services start postgresql@16
-"$(brew --prefix postgresql@16)/bin/createdb" job_market
-
-python3 -m venv .venv && source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-cp .env.example .env
 ```
 
-On other systems, install PostgreSQL, create a database named `job_market` and set
-`DATABASE_URL` in `.env`. Do not commit `.env`.
+2. Create the project database
+
+```bash
+"$(brew --prefix postgresql@16)/bin/createdb" job_market
+```
+
+3. Create and activate a Python virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+4. Install Python dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+5. Configure environment variables
+
+```bash
+echo 'DATABASE_URL=postgresql://localhost:5432/job_market' > .env
+```
+
+Update `DATABASE_URL` in `.env` if necessary. Do not commit `.env` to GitHub.
+
+## Setup on Other Operating Systems
+
+Install Python 3.9 or newer and PostgreSQL 16. Create a database named `job_market`, install the
+dependencies from `requirements.txt`, and configure `DATABASE_URL` in your `.env` file.
 
 ## Setup on Intel Macs (without Homebrew)
 
-Install [Miniforge](https://github.com/conda-forge/miniforge), then run these from the
+Install [Miniforge](https://github.com/conda-forge/miniforge), then run these commands from the
 project folder:
 
 ```bash
 source ~/miniforge3/bin/activate
 conda create -y -n jobs python=3.12 postgresql=16 pandas numpy scipy scikit-learn xgboost matplotlib sqlalchemy psycopg2 python-dotenv
 conda activate jobs
+```
+
+Initialize and start PostgreSQL:
+
+```bash
 initdb -D ~/jobdb
 pg_ctl -D ~/jobdb -l ~/jobdb.log start
 createdb job_market
-cp .env.example .env
 ```
+
+Configure the environment:
+
+```bash
+echo 'DATABASE_URL=postgresql://localhost:5432/job_market' > .env
+```
+
+Update `DATABASE_URL` in `.env` to match your PostgreSQL configuration.
 
 ## Run
 
+Make sure PostgreSQL is running, the `job_market` database exists, and `postings.csv` is located at
+`data/raw/postings.csv`.
+
+Quick run (one model evaluation split to check the setup):
+
 ```bash
-python run_all.py --quick   # one split for the models, to check the setup
-python run_all.py           # full run with three splits
+python run_all.py --quick
 ```
 
-The full run took roughly 15 minutes on a 2-core machine. `--quick` shortens only the model
-training step. The import **drops and recreates** the project's tables in the database.
+Full run (three evaluation splits):
+
+```bash
+python run_all.py
+```
+
+The full run takes approximately 15 minutes on a 2-core machine. The `--quick` option shortens the
+model training step.
+
+Note: The data import step drops and recreates the project's tables. Use a dedicated project
+database because existing tables with the same names will be replaced.
 
 | Step | Script | Output |
 |---|---|---|
@@ -65,6 +126,7 @@ training step. The import **drops and recreates** the project's tables in the da
 | 3. Exploratory analysis | `src/eda.py` | `reports/figures/`, `salary_statistics.csv` |
 | 4. Train and compare models | `src/train.py` | `model_comparison.csv`, `results_by_seed.csv`, `summary.json` |
 | 5. Ablation and error analysis | `src/analyze.py` | `feature_ablation.csv`, `errors_by_*.csv` |
+| 6. Format result tables | `src/tables.py` | `reports/tables.md` |
 
 ## Database Schema
 

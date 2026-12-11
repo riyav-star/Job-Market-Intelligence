@@ -1,0 +1,43 @@
+{
+  "total_postings": 123849,
+  "with_salary": 36059,
+  "median_all_salaries": 81500.0,
+  "mean_all_salaries": 205406.7556174603,
+  "modeling_postings": 35604,
+  "median_modeling": 82500.0,
+  "mean_modeling": 96605.46414166948,
+  "flagged_salaries": 440,
+  "duplicates_raw": 970,
+  "duplicates_std": 970,
+  "company_names_raw": 10228,
+  "company_names_std": 10220,
+  "skill_variants_raw": 73,
+  "skill_variants_std": 38,
+  "version_sizes": {
+    "Original": {
+      "train": 28478,
+      "test": 6935
+    },
+    "Duplicates removed": {
+      "train": 27699,
+      "test": 6935
+    },
+    "Companies standardized": {
+      "train": 28478,
+      "test": 6935
+    },
+    "Skills standardized": {
+      "train": 28478,
+      "test": 6935
+    },
+    "All three": {
+      "train": 27699,
+      "test": 6935
+    }
+  },
+  "seeds": [
+    42,
+    7,
+    2024
+  ]
+}

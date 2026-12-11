@@ -1,0 +1,11 @@
+skill,postings,median_salary,premium_over_overall
+machine learning,770,162880.0,80380.0
+artificial intelligence,1183,150000.0,67500.0
+c++,421,150000.0,67500.0
+kubernetes,350,150000.0,67500.0
+google cloud,371,147424.0,64924.0
+docker,309,145600.0,63100.0
+aws,918,145000.0,62500.0
+react,323,145000.0,62500.0
+java,666,144560.0,62060.0
+python,1388,140000.0,57500.0

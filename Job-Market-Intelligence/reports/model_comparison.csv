@@ -1,0 +1,21 @@
+version,model,MAE,RMSE,R2
+Original,Median Baseline,42845.659,62503.1473,-0.0547
+Original,Ridge Regression,24005.5932,38252.3858,0.6049
+Original,Random Forest,23513.5837,39188.1936,0.5852
+Original,XGBoost,24948.8743,39489.3025,0.5787
+Duplicates removed,Median Baseline,42847.4457,62467.1724,-0.0535
+Duplicates removed,Ridge Regression,23999.2426,38112.4975,0.6077
+Duplicates removed,Random Forest,23599.4302,39194.9626,0.5849
+Duplicates removed,XGBoost,25002.4154,39282.9143,0.583
+Companies standardized,Median Baseline,42845.659,62503.1473,-0.0547
+Companies standardized,Ridge Regression,24006.977,38252.233,0.6049
+Companies standardized,Random Forest,23503.4654,39240.6046,0.5841
+Companies standardized,XGBoost,24974.2214,39434.1683,0.5799
+Skills standardized,Median Baseline,42845.659,62503.1473,-0.0547
+Skills standardized,Ridge Regression,23980.6654,38241.653,0.6051
+Skills standardized,Random Forest,23510.0227,39215.4002,0.5846
+Skills standardized,XGBoost,25015.873,39557.7293,0.5773
+All three,Median Baseline,42847.4457,62467.1724,-0.0535
+All three,Ridge Regression,23977.2475,38099.7198,0.6079
+All three,Random Forest,23621.7188,39176.6987,0.5853
+All three,XGBoost,24981.1875,39274.6978,0.5832

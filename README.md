@@ -127,6 +127,64 @@ database because existing tables with the same names will be replaced.
 | 5. Ablation and error analysis | `src/analyze.py` | `feature_ablation.csv`, `errors_by_*.csv` |
 | 6. Format result tables | `src/tables.py` | `reports/tables.md` |
 
+## Run on CodeBench
+
+CodeBench is a JupyterHub, so everything runs from its terminal.
+
+1. Open CodeBench from the course page and click **Jupyter** or **Code** to open JupyterHub.
+2. Open a terminal: in the file browser, click **New**, then **Terminal**.
+3. Download the project:
+
+```bash
+git clone https://github.com/riyav-star/Job-Market-Intelligence.git
+cd Job-Market-Intelligence/Job-Market-Intelligence
+mkdir -p data/raw
+```
+
+4. Upload `postings.csv` into `Job-Market-Intelligence/Job-Market-Intelligence/data/raw/`. In the file browser, open that folder and click **Upload**. If the file is too large to upload, upload a zip of it and unzip it in the terminal:
+
+```bash
+unzip postings.zip -d data/raw
+```
+
+5. Install the Python packages:
+
+```bash
+pip install --user -r requirements.txt
+```
+
+6. Install and start PostgreSQL in your own account (skip this step if CodeBench provides a database):
+
+```bash
+conda install -y -c conda-forge postgresql=16
+initdb -D ~/jobdb
+pg_ctl -D ~/jobdb -l ~/jobdb.log start
+createdb job_market
+```
+
+7. Tell the code where the database is:
+
+```bash
+echo 'DATABASE_URL=postgresql://localhost:5432/job_market' > .env
+```
+
+8. Run the project:
+
+```bash
+python run_all.py --quick
+python run_all.py
+```
+
+The first command checks the setup with one split. The second is the full run.
+
+9. Open the results from the file browser: charts are in `reports/figures/`, tables are in `reports/tables.md`, and the CSV files are in `reports/`.
+
+If CodeBench stops your session, restart the database before running again:
+
+```bash
+pg_ctl -D ~/jobdb -l ~/jobdb.log start
+```
+
 ## Database Schema
 
 ```mermaid

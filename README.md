@@ -12,8 +12,7 @@ by at most $108). Job title was by far the most informative feature.
 
 [LinkedIn Job Postings (2023-2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings)
 by arshkon, licensed CC BY-SA 4.0. Download it from Kaggle (free account required), unzip it
-and copy `postings.csv` (about 500 MB) to `data/raw/postings.csv`. The data is not stored in
-this repository.
+and copy `postings.csv` (about 500 MB) to `data/raw/postings.csv`. 
 
 ## Get the Code
 

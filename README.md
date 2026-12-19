@@ -1,7 +1,5 @@
 # Job Market Intelligence: Improving Salary Prediction Through Data Quality Management
 
-CS210 Project - By: Riya Venkat
-
 **Research Question:** How do removing duplicate postings, matching company names and
 standardizing skills affect salary prediction accuracy?
 
